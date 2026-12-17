@@ -273,7 +273,14 @@ function render(focus){
 document.getElementById('credit').textContent = T.credit;
 document.getElementById('foot2').textContent = T.foot2;
 window.addEventListener('hashchange', function(){ render(); });
+/* ऐप हर बार खुलने पर (मोबाइल, लैपटॉप, डेस्कटॉप) मुख्य पृष्ठ — सेमेस्टर I से VIII के ब्लॉक — से ही शुरू हो,
+   चाहे पता किसी सेमेस्टर / नोट का हो या पिछली बार कोई और पेज खुला रहा हो। */
+if (location.hash && location.hash !== '#home'){
+  try { history.replaceState(null, '', location.pathname + location.search + '#home'); } catch (e) { location.hash = '#home'; }
+}
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 render(false);
+window.scrollTo(0, 0);
 
 /* ऑफ़लाइन / इंस्टॉल: केवल सुरक्षित (https) या स्थानीय पते पर सर्विस वर्कर */
 if ('serviceWorker' in navigator &&

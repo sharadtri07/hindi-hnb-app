@@ -5,7 +5,7 @@
  * नई फ़ाइल जोड़ें तो SHELL में लिखें और VERSION बढ़ाएँ।
  */
 'use strict';
-const VERSION = 'hindi-v26';
+const VERSION = 'hindi-v27';
 const SHELL = [
   './', './index.html', './manifest.webmanifest', './css/style.css', './css/login.css',
   './js/data/i18n.js', './js/data/ba-sem1-4.js', './js/data/ba-sem5-6.js', './js/data/ba-sem7-8.js',
