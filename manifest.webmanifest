@@ -1,0 +1,21 @@
+{
+  "name": "हिंदी अध्ययन",
+  "short_name": "हिंदी अध्ययन",
+  "description": "हिंदी पाठ्यक्रम: प्रश्नपत्र-वार सिलेबस, नोट्स और अभ्यास प्रश्न।",
+  "lang": "hi",
+  "dir": "ltr",
+  "id": "./",
+  "start_url": "./#home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F5EFE4",
+  "theme_color": "#8C2F2F",
+  "categories": ["education", "books"],
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

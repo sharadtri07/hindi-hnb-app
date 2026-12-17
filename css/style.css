@@ -1,0 +1,136 @@
+/* =========================================================
+   हिंदी अध्ययन — styles
+   1. Theme tokens  2. Base  3. Components  4. Responsive  5. Print
+   फ़ॉन्ट: केवल सिस्टम के देवनागरी फ़ॉन्ट (कोई बाहरी फ़ॉन्ट सर्वर नहीं)।
+   ========================================================= */
+
+:root{
+  --bg:#F5EFE4;--surface:#FBF7F0;--ink:#2B1B17;--muted:#6B5650;--accent:#8C2F2F;--gold:#9A6A10;
+  --line:#DCCFBF;--onaccent:#FBF7F0;color-scheme:light;
+  --w:760px;--pad:max(18px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  --sans:"Nirmala UI","Mangal","Noto Sans Devanagari","Kohinoor Devanagari",system-ui,sans-serif;
+  --serif:"Noto Serif Devanagari","Kokila","Tiro Devanagari Hindi","Nirmala UI",Georgia,serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#1E1414;--surface:#2A1D1C;--ink:#F1E6DC;--muted:#C2ADA4;--accent:#E58C7E;--gold:#E8B04A;
+  --line:#47322F;--onaccent:#1E1414;color-scheme:dark}}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 var(--sans);-webkit-text-size-adjust:100%;text-size-adjust:100%;
+  overflow-wrap:break-word;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+main{flex:1 0 auto;width:100%}h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.3}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar-in{max-width:var(--w);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px var(--pad);min-height:52px}
+.brand{font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--ink);text-decoration:none}
+
+main{max-width:var(--w);margin:0 auto;padding:0 var(--pad) 48px;outline:none}
+.hero{padding:40px 0 10px}
+.hero h1{font-size:25px;margin:0;color:var(--accent);line-height:1.3}
+.hero p{max-width:32em;color:var(--muted);margin:.5em 0 0;font-size:1.05rem}
+.hero p.over{max-width:none;margin:0 0 .4em;color:var(--gold);font-weight:600;font-size:.98rem;line-height:1.5}
+h2.sec{font-size:1.4rem;margin:28px 0 12px}
+
+/* होम: सेमेस्टर बटन (बड़ी स्क्रीन पर 4, फ़ोन/टैबलेट पर 2 कॉलम) */
+.courses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.course{display:flex;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:var(--ink);text-decoration:none;
+  background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;cursor:pointer;min-height:60px;height:100%;
+  transition:border-color .15s,transform .15s}
+@media (hover:hover){a.course:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .branches a:hover .name{color:var(--accent)}}
+a.course:active{border-color:var(--accent)}
+a.course .ctitle{color:var(--accent)}
+.cnum{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--onaccent);font-weight:700;font-size:.9rem}
+.cbody{display:flex;flex-direction:column;min-width:0}
+.ctitle{font-family:var(--serif);font-size:1.05rem;font-weight:600;line-height:1.3}
+.csub{color:var(--muted);font-size:.78rem;line-height:1.4}
+.course.blank{border-style:dashed;background:transparent;cursor:default}
+.course.blank .cnum{background:var(--line);color:var(--muted)}
+.course.blank .ctitle{color:var(--muted)}
+.flash{min-height:1.7em;color:var(--gold);font-weight:600;margin:12px 0 0}
+
+/* पाठ्यक्रम / सेमेस्टर सूची */
+.back{display:inline-flex;align-items:center;min-height:44px;margin:12px 0 0;font-weight:600;text-decoration:none}
+.title{font-size:25px;margin:6px 0 2px;color:var(--accent)}
+.small{color:var(--muted);font-size:.9rem}
+.branches{list-style:none;padding:0;margin:16px 0 0;border-bottom:1px solid var(--line)}
+.branches li{border-top:1px solid var(--line)}
+.branches a,.branches .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:14px 2px;min-height:48px;color:var(--ink);text-decoration:none}
+.branches .name{font-family:var(--serif);font-size:1.2rem}
+.branches .meta{color:var(--muted);font-size:.85rem;white-space:nowrap}
+.sem-tag{display:inline-block;margin-left:10px;font-family:var(--sans);font-size:.75rem;font-weight:600;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 10px;vertical-align:middle}
+.syl-note{margin:18px 0;padding:14px 16px;border-left:3px solid var(--gold);background:var(--surface);border-radius:0 10px 10px 0;color:var(--muted)}
+
+/* प्रश्नपत्र सूची व प्रश्नपत्र पृष्ठ */
+.track{margin-top:26px}
+.pgroup{margin-top:18px}
+.pgrp{font-family:var(--sans);font-size:.85rem;font-weight:700;color:var(--gold);letter-spacing:.01em;margin:0 0 -8px}
+.pcode{display:inline-block;margin-right:10px;font-family:var(--sans);font-size:.75rem;font-weight:700;color:var(--onaccent);background:var(--accent);border-radius:6px;padding:1px 8px;vertical-align:middle}
+.plain{margin:10px 0 0;padding-left:1.2em;color:var(--muted)}
+.links a{word-break:break-all}
+.kicker{margin:14px 0 0;color:var(--muted);font-size:.9rem}
+.pmeta{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:16px 0 6px}
+.pmeta div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.pmeta dt{font-size:.75rem;color:var(--muted);font-weight:600}
+.pmeta dd{margin:0;font-weight:600}
+.units{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:12px}
+.unit{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.unit h3{margin:0 0 6px;font-size:1.1rem;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:baseline}
+.ulabel{font-family:var(--sans);font-size:.8rem;font-weight:700;color:var(--onaccent);background:var(--accent);border-radius:999px;padding:2px 12px}
+.uhead{color:var(--accent)}
+.unit ul{margin:0;padding-left:1.2em}
+.unit li{margin:2px 0}
+.refs{padding-left:1.6em;margin:10px 0 0}
+.refs li{margin:3px 0}
+.note-refs .pgrp{margin-top:14px}
+.src{margin-top:22px;border-top:1px dashed var(--line);padding-top:10px}
+
+/* अध्ययन नोट्स */
+.note p{margin:.6em 0;text-align:justify;hyphens:auto}
+.note h2.sec{color:var(--accent);margin-top:26px}
+.ex{margin:14px 0;padding:12px 16px;background:var(--surface);border-left:3px solid var(--accent);border-radius:0 10px 10px 0}
+.ex blockquote{margin:0;font-family:var(--serif);font-size:1.08em}
+.ex .line{display:block}
+.ex figcaption{margin-top:6px;color:var(--muted);font-size:.92em}
+.notenav{display:flex;justify-content:space-between;gap:12px;margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+.notenav a{text-decoration:none;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+footer{width:100%;max-width:var(--w);margin:0 auto;padding:22px var(--pad) 30px;border-top:1px solid var(--line);color:var(--muted);font-size:.85rem;text-align:center}
+footer strong{color:var(--ink);font-weight:600}
+.noscript{text-align:center;padding:16px}
+
+/* टैबलेट और बड़ी स्क्रीन */
+@media (min-width:900px){
+  .courses{grid-template-columns:repeat(4,minmax(0,1fr))}
+  :root{--w:920px}
+  body{font-size:18px}
+  .units{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+  .refs{columns:2;column-gap:32px}
+  .refs li{break-inside:avoid}
+}
+@media (min-width:1400px){:root{--w:1080px}}
+/* फ़ोन (आड़ा) / छोटा टैबलेट */
+@media (max-width:640px){
+  body{font-size:16px}
+  .hero{padding:24px 0 6px}
+  h2.sec{font-size:1.25rem;margin:22px 0 10px}
+  .branches .name{font-size:1.08rem}
+  .unit{padding:10px 12px}
+  .refs{padding-left:1.3em}
+}
+@media (max-width:480px){
+  .pmeta{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pmeta div{padding:6px 10px}
+  .branches a{flex-wrap:wrap}
+  .courses{gap:6px}
+  .course{flex-direction:column;align-items:flex-start;padding:8px;gap:4px}
+  .cnum{width:24px;height:24px;font-size:.8rem}
+  .ctitle{font-size:.95rem}
+  .csub{font-size:.7rem}
+  .branches .meta{white-space:normal;text-align:right}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{.bar,.back,footer{display:none}body{background:#fff;color:#000;display:block}.units{grid-template-columns:1fr}.unit{break-inside:avoid}}
